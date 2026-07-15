@@ -1,8 +1,22 @@
+<<<<<<< HEAD
 import React, { useState, useEffect } from 'react';
 import { X, Save, Upload, Trash2, Copy, Share2 } from 'lucide-react';
 import api from '../services/api';
 
 export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCircuit }) {
+=======
+import React, { useCallback, useEffect, useState } from 'react';
+import { X, Save, Upload, Trash2, Copy, Share2 } from 'lucide-react';
+import {
+  deleteExperiment,
+  duplicateExperiment,
+  listExperiments,
+  saveExperiment,
+  shareExperiment,
+} from '../services/api';
+
+export default function CircuitManager({ isOpen, onClose, circuitData, circuitName, onLoadCircuit }) {
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
   const [experiments, setExperiments] = useState([]);
   const [loading, setLoading] = useState(false);
   const [newName, setNewName] = useState('');
@@ -11,6 +25,7 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
+<<<<<<< HEAD
   if (!isOpen) return null;
 
   useEffect(() => {
@@ -22,6 +37,13 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
       setLoading(true);
       const response = await api.get('/experiments');
       setExperiments(response.data);
+=======
+  const loadExperiments = useCallback(async () => {
+    try {
+      setLoading(true);
+      const response = await listExperiments();
+      setExperiments(response);
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       setError('');
     } catch (err) {
       setError('Failed to load experiments');
@@ -29,7 +51,22 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
     } finally {
       setLoading(false);
     }
+<<<<<<< HEAD
   };
+=======
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      setNewName(circuitName || 'My Quantum Circuit');
+      setError('');
+      setSuccess('');
+      loadExperiments();
+    }
+  }, [circuitName, isOpen, loadExperiments]);
+
+  if (!isOpen) return null;
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 
   const handleSaveCircuit = async () => {
     if (!newName.trim()) {
@@ -39,7 +76,11 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
 
     try {
       setLoading(true);
+<<<<<<< HEAD
       const response = await api.post('/experiments', {
+=======
+      const response = await saveExperiment({
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
         name: newName,
         description: newDesc,
         circuit: {
@@ -48,7 +89,12 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
         },
       });
 
+<<<<<<< HEAD
       setExperiments([...experiments, response.data]);
+=======
+      setExperiments((current) => [response, ...current]);
+      onLoadCircuit?.(response);
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       setSuccess(`Circuit "${newName}" saved successfully!`);
       setNewName('');
       setNewDesc('');
@@ -65,10 +111,14 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
 
   const handleLoadCircuit = (experiment) => {
     if (experiment.circuit && onLoadCircuit) {
+<<<<<<< HEAD
       onLoadCircuit({
         numQubits: experiment.circuit.qubits || 3,
         gates: experiment.circuit.gates || [],
       });
+=======
+      onLoadCircuit(experiment);
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       setSuccess(`Loaded circuit: ${experiment.name}`);
       setTimeout(() => onClose(), 1500);
     }
@@ -79,8 +129,13 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
 
     try {
       setLoading(true);
+<<<<<<< HEAD
       await api.delete(`/experiments/${id}`);
       setExperiments(experiments.filter((exp) => exp.id !== id));
+=======
+      await deleteExperiment(id);
+      setExperiments((current) => current.filter((exp) => exp.id !== id));
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       setSuccess('Circuit deleted successfully');
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
@@ -94,6 +149,7 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
   const handleDuplicateCircuit = async (experiment) => {
     try {
       setLoading(true);
+<<<<<<< HEAD
       const response = await api.post('/experiments', {
         name: `${experiment.name} (Copy)`,
         description: experiment.description,
@@ -101,6 +157,11 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
       });
 
       setExperiments([...experiments, response.data]);
+=======
+      const response = await duplicateExperiment(experiment.id);
+
+      setExperiments((current) => [response, ...current]);
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       setSuccess('Circuit duplicated successfully');
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
@@ -111,6 +172,32 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
     }
   };
 
+<<<<<<< HEAD
+=======
+  const handleShareCircuit = async (experiment) => {
+    try {
+      setLoading(true);
+      const response = await shareExperiment(experiment.id, !experiment.is_shared);
+      setExperiments((current) => current.map((exp) => (exp.id === response.id ? response : exp)));
+
+      if (response.is_shared) {
+        const shareUrl = response.share_url || `${window.location.origin}${window.location.pathname}?share=${response.share_token}`;
+        await navigator.clipboard.writeText(shareUrl);
+        setSuccess('Share link copied to clipboard');
+      } else {
+        setSuccess('Sharing disabled for this circuit');
+      }
+
+      setTimeout(() => setSuccess(''), 3000);
+    } catch (err) {
+      setError('Failed to update sharing');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]">
       <div className="bg-dark-100 border border-dark-300 rounded-lg shadow-2xl w-full max-w-2xl max-h-96 flex flex-col">
@@ -225,6 +312,16 @@ export default function CircuitManager({ isOpen, onClose, circuitData, onLoadCir
                             <Copy size={16} />
                           </button>
                           <button
+<<<<<<< HEAD
+=======
+                            onClick={() => handleShareCircuit(exp)}
+                            className={`p-2 ${exp.is_shared ? 'bg-green-600 hover:bg-green-700' : 'bg-cyan-600 hover:bg-cyan-700'} rounded text-white transition`}
+                            title={exp.is_shared ? 'Disable sharing' : 'Copy share link'}
+                          >
+                            <Share2 size={16} />
+                          </button>
+                          <button
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
                             onClick={() => handleDeleteCircuit(exp.id)}
                             className="p-2 bg-red-600 hover:bg-red-700 rounded text-white transition"
                             title="Delete"

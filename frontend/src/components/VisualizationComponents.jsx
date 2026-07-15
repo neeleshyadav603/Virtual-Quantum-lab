@@ -9,6 +9,10 @@ import {
   ResponsiveContainer,
   Cell,
 } from 'recharts';
+<<<<<<< HEAD
+=======
+import { formatBasisState } from '../services/circuitUtils';
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 
 /**
  * Enhanced Histogram Component
@@ -71,6 +75,11 @@ export function StateVectorDisplay({ statevector }) {
     );
   }
 
+<<<<<<< HEAD
+=======
+  const width = Math.max(Math.ceil(Math.log2(statevector.length || 1)), 1);
+
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
   return (
     <div className="p-4 overflow-auto">
       <div className="space-y-2">
@@ -92,7 +101,13 @@ export function StateVectorDisplay({ statevector }) {
 
             return (
               <div key={idx} className="flex items-center gap-3">
+<<<<<<< HEAD
                 <div className="w-16 font-mono text-xs text-gray-400">|{idx}⟩:</div>
+=======
+                <div className="w-24 font-mono text-xs text-gray-400">
+                  |{formatBasisState(idx, width)}&gt;
+                </div>
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 
                 <div className="flex-1 bg-dark-300 rounded overflow-hidden">
                   <div
@@ -136,6 +151,10 @@ export function QSphere({ statevector }) {
   const size = 300;
   const center = size / 2;
   const radius = size / 2 - 40;
+<<<<<<< HEAD
+=======
+  const width = Math.max(Math.ceil(Math.log2(statevector.length || 1)), 1);
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 
   // Calculate angles for each state
   const points = statevector.map((amp, idx) => {
@@ -245,7 +264,11 @@ export function QSphere({ statevector }) {
               textAnchor="middle"
               opacity={point.magnitude}
             >
+<<<<<<< HEAD
               {point.idx}
+=======
+              {formatBasisState(point.idx, width)}
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
             </text>
 
           </g>
@@ -321,4 +344,8 @@ export function ProbabilityMatrix({ probabilities }) {
 
     </div>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758

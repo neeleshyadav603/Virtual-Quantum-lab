@@ -16,9 +16,16 @@ export const GATES = {
     { name: 'rz', label: 'RZ', tooltip: 'Rotate around Z', color: 'bg-orange-600', parameterized: true },
   ],
   multi: [
+<<<<<<< HEAD
     { name: 'cx', label: 'CX', tooltip: 'CNOT Gate', color: 'bg-cyan-600', controlled: true },
     { name: 'cz', label: 'CZ', tooltip: 'CZ Gate', color: 'bg-cyan-600', controlled: true },
     { name: 'swap', label: 'SWAP', tooltip: 'SWAP Gate', color: 'bg-pink-600', controlled: true },
+=======
+    { name: 'cx', label: 'CX', tooltip: 'CNOT Gate', color: 'bg-cyan-600', controlled: true, controlsRequired: 1 },
+    { name: 'cz', label: 'CZ', tooltip: 'CZ Gate', color: 'bg-cyan-600', controlled: true, controlsRequired: 1 },
+    { name: 'swap', label: 'SWAP', tooltip: 'SWAP Gate', color: 'bg-pink-600', controlled: true, controlsRequired: 1 },
+    { name: 'ccx', label: 'CCX', tooltip: 'Toffoli Gate', color: 'bg-teal-600', controlled: true, controlsRequired: 2 },
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
   ],
   measurement: [
     { name: 'measure', label: 'M', tooltip: 'Measurement', color: 'bg-gray-600' },
@@ -59,3 +66,11 @@ export const isControlledGate = (name) => {
   const gate = getGateByName(name);
   return gate?.controlled || false;
 };
+<<<<<<< HEAD
+=======
+
+export const getControlsRequired = (name) => {
+  const gate = getGateByName(name);
+  return gate?.controlsRequired || 0;
+};
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758

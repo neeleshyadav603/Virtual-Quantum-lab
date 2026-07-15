@@ -3,7 +3,11 @@ import { useEffect, useState } from 'react';
 /**
  * Analyzes a quantum circuit to determine gate execution order
  */
+<<<<<<< HEAD
 export function analyzeCircuitExecution(gates) {
+=======
+function analyzeCircuitExecution(gates) {
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
   if (!gates || gates.length === 0) {
     return [];
   }
@@ -18,7 +22,10 @@ export function analyzeCircuitExecution(gates) {
       executionTimeline.push({
         timeStep: t,
         gates: gatesAtTimeStep.map((g) => g.id),
+<<<<<<< HEAD
         count: gatesAtTimeStep.length,
+=======
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       });
     }
   }
@@ -77,6 +84,7 @@ export function useGateAnimation(gates, isExecuting) {
 
   return { executingGateIds, currentTimeStep, executionTimeline };
 }
+<<<<<<< HEAD
 
 /**
  * Component to display gate execution flow indicator
@@ -88,3 +96,5 @@ export function GateExecutionIndicator({ step, totalSteps }) {
     </div>
   );
 }
+=======
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758

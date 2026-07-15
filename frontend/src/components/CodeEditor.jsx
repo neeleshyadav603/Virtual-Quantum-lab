@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Copy, Download } from 'lucide-react';
 import { generateQiskitCode, generateOpenQASMCode } from '../services/codeGenerator';
 
+<<<<<<< HEAD
 export default function CodeEditor({ numQubits, gates, onNumQubitsChange }) {
   const [activeTab, setActiveTab] = useState('qiskit');
   const [copied, setCopied] = useState(false);
@@ -11,6 +12,12 @@ export default function CodeEditor({ numQubits, gates, onNumQubitsChange }) {
     onNumQubitsChange(newNum);
   };
 
+=======
+export default function CodeEditor({ numQubits, gates }) {
+  const [activeTab, setActiveTab] = useState('qiskit');
+  const [copied, setCopied] = useState(false);
+
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
   const getCode = () => {
     if (activeTab === 'qiskit') {
       return generateQiskitCode(numQubits, numQubits, gates);
@@ -39,6 +46,7 @@ export default function CodeEditor({ numQubits, gates, onNumQubitsChange }) {
 
   return (
     <div className="w-80 bg-dark-100 border-l border-dark-300 rounded-lg overflow-hidden flex flex-col">
+<<<<<<< HEAD
       {/* Header */}
       <div className="bg-dark-200 px-4 py-3 border-b border-dark-300">
         <h2 className="text-lg font-bold text-quantum-primary mb-3">Code Generator</h2>
@@ -57,6 +65,10 @@ export default function CodeEditor({ numQubits, gates, onNumQubitsChange }) {
         </div>
 
         {/* Tabs */}
+=======
+      <div className="bg-dark-200 px-4 py-3 border-b border-dark-300">
+        <h2 className="text-lg font-bold text-quantum-primary mb-3">Code Generator</h2>
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
         <div className="flex gap-2">
           <button
             onClick={() => setActiveTab('qiskit')}
@@ -81,14 +93,20 @@ export default function CodeEditor({ numQubits, gates, onNumQubitsChange }) {
         </div>
       </div>
 
+<<<<<<< HEAD
       {/* Code Display */}
+=======
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       <div className="flex-1 overflow-auto p-4">
         <pre className="font-mono text-xs text-gray-300 bg-dark-200 p-3 rounded border border-dark-300 overflow-x-auto">
           {code}
         </pre>
       </div>
 
+<<<<<<< HEAD
       {/* Footer Buttons */}
+=======
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       <div className="bg-dark-200 border-t border-dark-300 p-3 flex gap-2">
         <button
           onClick={handleCopy}

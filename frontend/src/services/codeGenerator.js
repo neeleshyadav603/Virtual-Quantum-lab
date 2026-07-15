@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+import { normalizeControls, sortGates } from './circuitUtils';
+
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 /**
  * Generate Qiskit Python code from circuit representation
  */
@@ -5,6 +10,10 @@ export const generateQiskitCode = (numQubits, numClassicalBits, gates) => {
   let code = `from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
 from qiskit_aer import AerSimulator
 from qiskit.visualization import plot_histogram
+<<<<<<< HEAD
+=======
+import numpy as np
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 
 # Create quantum and classical registers
 qr = QuantumRegister(${numQubits}, 'q')
@@ -16,7 +25,11 @@ qc = QuantumCircuit(qr, cr)
 # Add gates
 `;
 
+<<<<<<< HEAD
   gates.forEach((gate) => {
+=======
+  sortGates(gates).forEach((gate) => {
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
     code += generateQiskitGateCode(gate, numQubits);
   });
 
@@ -40,7 +53,12 @@ print(counts)
 };
 
 const generateQiskitGateCode = (gate, numQubits) => {
+<<<<<<< HEAD
   const { gate: gateType, target, control, parameter } = gate;
+=======
+  const { gate: gateType, target, parameter } = gate;
+  const controls = normalizeControls(gate);
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 
   switch (gateType) {
     case 'h':
@@ -62,11 +80,22 @@ const generateQiskitGateCode = (gate, numQubits) => {
     case 'rz':
       return `qc.rz(${parameter || 'np.pi/4'}, ${target})\n`;
     case 'cx':
+<<<<<<< HEAD
       return `qc.cx(${control}, ${target})\n`;
     case 'cz':
       return `qc.cz(${control}, ${target})\n`;
     case 'swap':
       return `qc.swap(${control}, ${target})\n`;
+=======
+      return controls.length === 1 ? `qc.cx(${controls[0]}, ${target})\n` : `# CX requires 1 control\n`;
+    case 'cz':
+      return controls.length === 1 ? `qc.cz(${controls[0]}, ${target})\n` : `# CZ requires 1 control\n`;
+    case 'swap':
+      return controls.length === 1 ? `qc.swap(${controls[0]}, ${target})\n` : `# SWAP requires 1 partner qubit\n`;
+    case 'ccx':
+    case 'toffoli':
+      return controls.length === 2 ? `qc.ccx(${controls[0]}, ${controls[1]}, ${target})\n` : `# CCX requires 2 controls\n`;
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
     case 'measure':
       return `qc.measure(${target}, ${target})\n`;
     default:
@@ -87,7 +116,11 @@ creg c[${numClassicalBits}];
 // Add gates
 `;
 
+<<<<<<< HEAD
   gates.forEach((gate) => {
+=======
+  sortGates(gates).forEach((gate) => {
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
     code += generateOpenQASMGateCode(gate);
   });
 
@@ -100,7 +133,12 @@ measure q -> c;
 };
 
 const generateOpenQASMGateCode = (gate) => {
+<<<<<<< HEAD
   const { gate: gateType, target, control, parameter } = gate;
+=======
+  const { gate: gateType, target, parameter } = gate;
+  const controls = normalizeControls(gate);
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 
   switch (gateType) {
     case 'h':
@@ -122,11 +160,22 @@ const generateOpenQASMGateCode = (gate) => {
     case 'rz':
       return `rz(${parameter || 'pi/4'}) q[${target}];\n`;
     case 'cx':
+<<<<<<< HEAD
       return `cx q[${control}], q[${target}];\n`;
     case 'cz':
       return `cz q[${control}], q[${target}];\n`;
     case 'swap':
       return `swap q[${control}], q[${target}];\n`;
+=======
+      return controls.length === 1 ? `cx q[${controls[0]}], q[${target}];\n` : `// CX requires 1 control\n`;
+    case 'cz':
+      return controls.length === 1 ? `cz q[${controls[0]}], q[${target}];\n` : `// CZ requires 1 control\n`;
+    case 'swap':
+      return controls.length === 1 ? `swap q[${controls[0]}], q[${target}];\n` : `// SWAP requires 1 partner qubit\n`;
+    case 'ccx':
+    case 'toffoli':
+      return controls.length === 2 ? `ccx q[${controls[0]}], q[${controls[1]}], q[${target}];\n` : `// CCX requires 2 controls\n`;
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
     case 'measure':
       return '';
     default:

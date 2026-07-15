@@ -1,6 +1,11 @@
 FROM node:18-alpine
 
 WORKDIR /app
+<<<<<<< HEAD
+=======
+ARG VITE_API_URL=http://localhost:8000
+ENV VITE_API_URL=$VITE_API_URL
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 
 # Copy package files
 COPY frontend/package.json frontend/package-lock.json ./

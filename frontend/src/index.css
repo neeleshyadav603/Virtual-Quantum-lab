@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+<<<<<<< HEAD
+=======
+:root {
+  --bg-canvas: #08111f;
+  --bg-panel: #101c2f;
+  --bg-panel-alt: #0b1628;
+  --border-strong: #1e3a5f;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-primary: #00d4ff;
+  --accent-secondary: #3b82f6;
+  --accent-soft: rgba(0, 212, 255, 0.12);
+}
+
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 * {
   margin: 0;
   padding: 0;
@@ -15,8 +30,15 @@ html, body, #root {
 
 body {
   font-family: 'IBM Plex Sans', sans-serif;
+<<<<<<< HEAD
   background: #0f172a;
   color: #f1f5f9;
+=======
+  background:
+    radial-gradient(circle at top, rgba(0, 212, 255, 0.08), transparent 28%),
+    linear-gradient(180deg, #0f172a 0%, #08111f 100%);
+  color: var(--text-primary);
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
 }
 
 /* Scrollbar styling */
@@ -47,3 +69,11 @@ body {
 .animate-pulse-glow {
   animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+<<<<<<< HEAD
+=======
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+}
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758

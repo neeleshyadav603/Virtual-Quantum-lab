@@ -30,6 +30,10 @@ services:
     environment:
       DATABASE_URL: postgresql://quantum_user:quantum_secure_password_2024@postgres:5432/quantum_lab
       PYTHONUNBUFFERED: 1
+<<<<<<< HEAD
+=======
+      SECRET_KEY: ${SECRET_KEY}
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
     depends_on:
       postgres:
         condition: service_healthy
@@ -42,11 +46,20 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
+<<<<<<< HEAD
+=======
+      args:
+        VITE_API_URL: http://localhost:8000
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
     container_name: quantum_lab_frontend
     ports:
       - "3000:3000"
     environment:
+<<<<<<< HEAD
       REACT_APP_API_URL: http://localhost:8000
+=======
+      VITE_API_URL: http://localhost:8000
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
     depends_on:
       - backend
     volumes:

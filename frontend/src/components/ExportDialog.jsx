@@ -2,8 +2,15 @@ import React, { useState } from 'react';
 import { X, Copy, Download, Code } from 'lucide-react';
 import {
   generateOpenQASM,
+<<<<<<< HEAD
   exportCircuitJSON,
   downloadFile,
+=======
+  generateQiskit,
+  exportCircuitJSON,
+  downloadFile,
+  downloadSvgAsPng,
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
   copyToClipboard,
   generateCircuitSVG,
 } from '../services/exportService';
@@ -23,6 +30,13 @@ export default function ExportDialog({ isOpen, onClose, circuitName, numQubits, 
         content = generateOpenQASM(numQubits, gates);
         filename += '.qasm';
         break;
+<<<<<<< HEAD
+=======
+      case 'qiskit':
+        content = generateQiskit(numQubits, gates);
+        filename += '.py';
+        break;
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       case 'json':
         content = exportCircuitJSON(circuitName, numQubits, gates);
         filename += '.json';
@@ -31,6 +45,13 @@ export default function ExportDialog({ isOpen, onClose, circuitName, numQubits, 
         content = generateCircuitSVG(numQubits, gates);
         filename += '.svg';
         break;
+<<<<<<< HEAD
+=======
+      case 'png':
+        content = generateCircuitSVG(numQubits, gates);
+        downloadSvgAsPng(content, `${filename}.png`);
+        return;
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       default:
         return;
     }
@@ -49,6 +70,12 @@ export default function ExportDialog({ isOpen, onClose, circuitName, numQubits, 
       case 'qasm':
         content = generateOpenQASM(numQubits, gates);
         break;
+<<<<<<< HEAD
+=======
+      case 'qiskit':
+        content = generateQiskit(numQubits, gates);
+        break;
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       case 'json':
         content = exportCircuitJSON(circuitName, numQubits, gates);
         break;
@@ -67,6 +94,11 @@ export default function ExportDialog({ isOpen, onClose, circuitName, numQubits, 
     switch (exportFormat) {
       case 'qasm':
         return generateOpenQASM(numQubits, gates);
+<<<<<<< HEAD
+=======
+      case 'qiskit':
+        return generateQiskit(numQubits, gates);
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
       case 'json':
         return exportCircuitJSON(circuitName, numQubits, gates);
       default:
@@ -95,11 +127,21 @@ export default function ExportDialog({ isOpen, onClose, circuitName, numQubits, 
             <label className="block text-sm font-semibold text-white mb-2">
               Export Format
             </label>
+<<<<<<< HEAD
             <div className="grid grid-cols-3 gap-2">
               {[
                 { id: 'qasm', label: 'OpenQASM', icon: Code },
                 { id: 'json', label: 'JSON', icon: Code },
                 { id: 'svg', label: 'SVG Image', icon: Code },
+=======
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+              {[
+                { id: 'qasm', label: 'OpenQASM', icon: Code },
+                { id: 'qiskit', label: 'Qiskit', icon: Code },
+                { id: 'json', label: 'JSON', icon: Code },
+                { id: 'svg', label: 'SVG Image', icon: Code },
+                { id: 'png', label: 'PNG Image', icon: Code },
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
               ].map((fmt) => (
                 <button
                   key={fmt.id}
@@ -118,7 +160,11 @@ export default function ExportDialog({ isOpen, onClose, circuitName, numQubits, 
           </div>
 
           {/* Preview */}
+<<<<<<< HEAD
           {(exportFormat === 'qasm' || exportFormat === 'json') && (
+=======
+          {(exportFormat === 'qasm' || exportFormat === 'qiskit' || exportFormat === 'json') && (
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
             <div>
               <label className="block text-sm font-semibold text-white mb-2">
                 Preview
@@ -129,13 +175,21 @@ export default function ExportDialog({ isOpen, onClose, circuitName, numQubits, 
             </div>
           )}
 
+<<<<<<< HEAD
           {exportFormat === 'svg' && (
+=======
+          {(exportFormat === 'svg' || exportFormat === 'png') && (
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
             <div>
               <label className="block text-sm font-semibold text-white mb-2">
                 Circuit Diagram
               </label>
               <div className="bg-dark-300 border border-dark-400 rounded p-3 max-h-48 overflow-auto">
+<<<<<<< HEAD
                 <svg
+=======
+                <div
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
                   dangerouslySetInnerHTML={{
                     __html: generateCircuitSVG(numQubits, gates, 600, 200),
                   }}
@@ -163,7 +217,11 @@ export default function ExportDialog({ isOpen, onClose, circuitName, numQubits, 
             Cancel
           </button>
 
+<<<<<<< HEAD
           {exportFormat !== 'svg' && (
+=======
+          {exportFormat !== 'svg' && exportFormat !== 'png' && (
+>>>>>>> 8c788969a51d9d1741546190809ff62f0fec3758
             <button
               onClick={handleCopy}
               className="flex items-center gap-2 px-4 py-2 bg-dark-300 hover:bg-dark-400 text-gray-300 rounded transition"
