@@ -1,0 +1,27 @@
+{
+  "name": "Virtual Quantum Lab",
+  "version": "1.0.0",
+  "description": "Cloud-Based Quantum Computing Simulation Platform",
+  "keywords": [
+    "quantum",
+    "computing",
+    "simulator",
+    "qiskit",
+    "circuit",
+    "education"
+  ],
+  "author": "Quantum Lab Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/VirtualQuantumLab"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/VirtualQuantumLab/issues"
+  },
+  "homepage": "https://virtualquantumlab.com",
+  "engines": {
+    "node": ">=18.0.0",
+    "python": ">=3.11"
+  }
+}
